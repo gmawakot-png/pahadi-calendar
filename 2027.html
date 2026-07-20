@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <title>उत्तराखंड (गढ़वाल) डिजिटल पंचांग कैलेंडर 2027</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Yatra+One&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff4b2b;
+      --secondary: #ff6b6b;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #1a202c;
+      --text-muted: #64748b;
+      --sankranti-color: #fff3e0;
+      --sankranti-border: #ff9800;
+      --festival-color: #e3f2fd;
+      --festival-border: #2196f3;
+    }
+
+    body {
+      font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+      background: #f1f5f9;
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .nav-sidebar {
+      width: 290px;
+      background: #ffffff;
+      border-right: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 4px 0 15px rgba(0,0,0,0.02);
+      z-index: 10;
+    }
+
+    .nav-header {
+      padding: 20px;
+      font-family: 'Yatra One', cursive;
+      font-size: 20px;
+      text-align: center;
+      background: linear-gradient(45deg, #ff416c, #ff4b2b);
+      color: white;
+    }
+
+    .month-menu {
+      list-style: none;
+      padding: 10px;
+      margin: 0;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .month-item {
+      padding: 12px 15px;
+      margin-bottom: 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #4a5568;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .month-item:hover {
+      background: #fee2e2;
+      color: #ff4b2b;
+    }
+
+    .month-item.active {
+      background: #fee2e2;
+      color: #ff4b2b;
+      border-left: 4px solid #ff4b2b;
+    }
+
+    .month-row-eng {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .month-row-pahadi {
+      font-size: 11.5px;
+      color: #e11d48;
+      font-weight: 700;
+      background: #fff1f2;
+      padding: 2px 6px;
+      border-radius: 4px;
+      align-self: flex-start;
+    }
+    
+    .month-item.active .month-row-pahadi {
+      background: #ffcbd1;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1 {
+      font-family: 'Yatra One', cursive, sans-serif;
+      font-size: 26px;
+      margin: 0 0 20px 0;
+      background: linear-gradient(45deg, #ff416c, #ff4b2b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0px 4px 10px rgba(0,0,0,0.02);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      flex: 1;
+    }
+
+    @media(max-width: 1200px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 20px;
+      align-items: start;
+      border: 1px solid #e2e8f0;
+    }
+
+    @media(max-width: 850px) { .card { grid-template-columns: 1fr; } }
+
+    .head {
+      font-weight: 700;
+      font-size: 22px;
+      color: #ff4b2b;
+      margin-bottom: 15px;
+      border-bottom: 3px solid #fee2e2;
+      padding-bottom: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 4px;
+    }
+
+    th, td {
+      padding: 6px;
+      text-align: center;
+      border-radius: 10px;
+      height: 100px;
+      vertical-align: top;
+      position: relative;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 600;
+      color: var(--text-muted);
+      height: auto;
+      padding: 10px 0;
+      font-size: 13px;
+    }
+
+    td {
+      background: #f8fafc;
+      border: 1px solid #f1f5f9;
+    }
+
+    .sankranti { background: var(--sankranti-color) !important; border: 1px solid var(--sankranti-border) !important; }
+    .festival { background: var(--festival-color) !important; border: 1px solid var(--festival-border) !important; }
+
+    .date-num {
+      font-weight: 700;
+      font-size: 18px;
+      text-align: left;
+      color: #0f172a;
+    }
+
+    .subtext {
+      font-size: 11px;
+      color: #334155;
+      font-weight: 600;
+      margin-top: 6px;
+      text-align: left;
+    }
+
+    .label {
+      font-size: 9.5px;
+      margin-top: 6px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 4px;
+      text-align: left;
+      display: inline-block;
+    }
+    
+    .sankranti .label { background: #ffe0b2; color: #e65100; }
+    .festival .label { background: #bbdefb; color: #0d47a1; }
+
+    .sidebar {
+      background: #f8fafc;
+      border-left: 1px solid #e2e8f0;
+      padding-left: 15px;
+      font-size: 13px;
+    }
+
+    .sidebar h3 { margin: 10px 0 5px 0; font-size: 15px; color: #1e293b; }
+
+    .days-list {
+      max-height: 180px;
+      overflow-y: auto;
+      border: 1px solid #e2e8f0;
+      padding: 6px;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .day-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 6px;
+      font-size: 11.5px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .fest-item {
+      background: #f1f5f9;
+      padding: 5px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+      font-size: 12px;
+      border-left: 3px solid var(--festival-border);
+    }
+
+    /* Mobile Responsive Media Query */
+    @media screen and (max-width: 768px) {
+      body {
+        flex-direction: column;
+        height: auto;
+        overflow: auto;
+      }
+
+      .nav-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 2px solid #e2e8f0;
+      }
+
+      .month-menu {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 8px;
+      }
+
+      .month-item {
+        flex: 0 0 auto;
+        margin-right: 8px;
+        margin-bottom: 0;
+      }
+
+      .main-content {
+        padding: 12px;
+        overflow-y: visible;
+      }
+
+      h1 {
+        font-size: 18px;
+        text-align: center;
+      }
+
+      .card {
+        grid-template-columns: 1fr;
+        padding: 10px;
+      }
+
+      .card > div:first-child {
+        overflow-x: auto;
+      }
+
+      table {
+        min-width: 320px;
+      }
+
+      th, td {
+        padding: 2px;
+        height: 65px;
+      }
+
+      .date-num {
+        font-size: 14px;
+      }
+
+      .subtext {
+        font-size: 9px;
+      }
+
+      .sidebar {
+        border-left: none;
+        border-top: 1px solid #e2e8f0;
+        padding-left: 0;
+        padding-top: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nav-sidebar">
+    <div class="nav-header">उत्तराखंड पंचांग 2027</div>
+    <ul class="month-menu" id="monthMenu"></ul>
+  </div>
+
+  <div class="main-content">
+    <h1>🔱 गढ़वाल पारंपरिक सौर गति एवं त्यौहार कैलेंडर (2027) 🔱</h1>
+    <div class="grid" id="grid"></div>
+  </div>
+
+<script>
+  const parseDMY=s=>{const [d,m,y]=s.split("-").map(Number);return new Date(y,m-1,d);};
+  const fmt=d=>`${String(d.getDate()).padStart(2,'0')}-${String(d.getMonth()+1).padStart(2,'0')}-${d.getFullYear()}`;
+  const weekdaysShort=["सोम","मंगल","बुध","गुरु","शुक्र","शनि","रवि"];
+  const weekdaysFull=["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"];
+
+  const sankranti=["14-01-2027","13-02-2027","15-03-2027","14-04-2027","15-05-2027","16-06-2027","17-07-2027","17-08-2027","17-09-2027","18-10-2027","17-11-2027","16-12-2027","15-01-2028"];
+  const sankSet=new Set(sankranti);
+
+  const festivals={
+    "14-01-2027":"🌺 मकर संक्रांति / घुघुतिया",
+    "11-02-2027":"🌺 वसंत पंचमी",
+    "06-03-2027":"🌺 महाशिवरात्रि",
+    "22-03-2027":"🌺 होली",
+    "14-04-2027":"🌺 बिखौती (मेष संक्रांति)",
+    "16-04-2027":"🌺 राम नवमी",
+    "09-05-2027":"🌺 अक्षय तृतीया",
+    "20-05-2027":"🌺 बुद्ध पूर्णिमा",
+    "17-07-2027":"🌺 हरेला (कर्क संक्रांति)",
+    "18-07-2027":"🌺 गुरु पूर्णिमा",
+    "17-08-2027":"🌺 घी संक्रांति (सिंह संक्रांति)",
+    "17-08-2027":"🌺 रक्षा बंधन",
+    "25-08-2027":"🌺 जन्माष्टमी",
+    "04-09-2027":"🌺 गणेश चतुर्थी",
+    "09-10-2027":"🌺 दशहरा",
+    "18-10-2027":"🌺 करवा चौथ",
+    "29-10-2027":"🌺 दीपावली / बगवाल",
+    "31-10-2027":"🌺 भाई दूज"
+  };
+
+  const pahadiMonths=["माघ","फागुण","चैत","बैसाख","जेठ","असाढ़","सौंण","भादौ","असुज","कतिग","मंगसीर","पूस"];
+  const englishMonths=["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+  let currentActiveBlock = 0;
+
+  const suryaInfos=[];
+  sankranti.slice(0,12).forEach((s,i)=>{
+    const sank=parseDMY(s), nxt=parseDMY(sankranti[i+1]);
+    const st=new Date(sank); 
+    const end=new Date(nxt); end.setDate(end.getDate()-1);
+    
+    const dt=[]; let cur=new Date(st);
+    while(cur<=end){ dt.push(new Date(cur)); cur.setDate(cur.getDate()+1); }
+    suryaInfos.push({name:pahadiMonths[i], pureName:pahadiMonths[i], sank, st, end, dates:dt});
+  });
+
+  function suryaDay(date){
+    for(const inf of suryaInfos){
+      if(date >= inf.st && date <= inf.end){
+        const diff = Math.floor((date - inf.st) / (1000*60*60*24));
+        return {name: inf.name, pureName: inf.pureName, day: diff + 1};
+      }
+    }
+    return null;
+  }
+
+  function buildMenu() {
+    const menu = document.getElementById("monthMenu");
+    menu.innerHTML = "";
+    
+    const blocks = [
+      { name: "जनवरी - फरवरी", labels: "पूस - माघ", indices: [0, 1] },
+      { name: "मार्च - अप्रैल", labels: "फागुण - चैत", indices: [2, 3] },
+      { name: "मई - जून", labels: "बैसाख - जेठ", indices: [4, 5] },
+      { name: "जुलाई - अगस्त", labels: "असाढ़ - सौंण", indices: [6, 7] },
+      { name: "सितंबर - अक्टूबर", labels: "भादौ - असुज", indices: [8, 9] },
+      { name: "नवंबर - दिसंबर", labels: "कतिग - मंगसीर", indices: [10, 11] }
+    ];
+
+    blocks.forEach((b, idx) => {
+      const li = document.createElement("li");
+      li.className = `month-item ${idx === currentActiveBlock ? 'active' : ''}`;
+      li.innerHTML = `
+        <div class="month-row-eng">📅 ${b.name}</div>
+        <div class="month-row-pahadi">⛰️ ${b.labels}</div>
+      `;
+      li.onclick = () => {
+        currentActiveBlock = idx;
+        buildMenu();
+        renderCalendar(b.indices);
+      };
+      menu.appendChild(li);
+    });
+  }
+
+  function renderCalendar(monthIndices) {
+    const grid = document.getElementById("grid");
+    grid.innerHTML = "";
+
+    monthIndices.forEach(m => {
+      const card = document.createElement("div"); card.className = "card";
+      const left = document.createElement("div"), right = document.createElement("div"); right.className = "sidebar";
+      left.innerHTML = `<div class="head">${englishMonths[m]} 2027</div>`;
+      
+      const table = document.createElement("table"), thead = document.createElement("thead"), thr = document.createElement("tr");
+      weekdaysShort.forEach(w => { const th = document.createElement("th"); th.innerText = w; thr.appendChild(th); });
+      thead.appendChild(thr); table.appendChild(thead); const tbody = document.createElement("tbody");
+
+      const firstDay = new Date(2027, m, 1).getDay(), offset = (firstDay === 0) ? 6 : firstDay - 1;
+      let tr = document.createElement("tr");
+      for (let i = 0; i < offset; i++) { tr.appendChild(document.createElement("td")); }
+
+      const days = new Date(2027, m + 1, 0).getDate();
+      for (let d = 1; d <= days; d++) {
+        if ((offset + d - 1) % 7 === 0 && d !== 1) { tbody.appendChild(tr); tr = document.createElement("tr"); }
+        const td = document.createElement("td");
+        const ds = `${String(d).padStart(2, '0')}-${String(m + 1).padStart(2, '0')}-2027`;
+        
+        const dateDiv = document.createElement("div"); dateDiv.className = "date-num"; dateDiv.innerText = d; td.appendChild(dateDiv);
+
+        const sd = suryaDay(new Date(2027, m, d));
+        if (sd) {
+          const suryaDiv = document.createElement("div"); suryaDiv.className = "subtext"; 
+          suryaDiv.innerText = `${sd.pureName} क ${sd.day} गति`; 
+          td.appendChild(suryaDiv);
+        }
+
+        if (sankSet.has(ds)) {
+          td.classList.add("sankranti");
+          const sankLabel = sd ? `🌞 ${sd.pureName} संक्रांति` : `🌞 संक्रांति`;
+          const lbl = document.createElement("div"); lbl.className = "label"; lbl.innerText = sankLabel; td.appendChild(lbl);
+        }
+
+        if (festivals[ds]) {
+          td.classList.add("festival");
+          const fest = document.createElement("div"); fest.className = "label"; fest.innerText = festivals[ds]; td.appendChild(fest);
+        }
+
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr); table.appendChild(tbody); left.appendChild(table);
+
+      const suryaForThisMonth = suryaInfos.find(si => si.st.getMonth() === m);
+      if (suryaForThisMonth) {
+        right.innerHTML = `<h3>☀️ पहाड़ी प्रविष्टे विवरण</h3>
+          <p style="margin:4px 0 10px 0;"><strong>प्रारंभ संक्रांति:</strong> ${suryaForThisMonth.name} संक्रांति (${fmt(suryaForThisMonth.sank)})</p>`;
+        const dl = document.createElement("div"); dl.className = "days-list";
+        suryaForThisMonth.dates.forEach((dt, idx) => {
+          const row = document.createElement("div"); row.className = "day-row";
+          const leftt = document.createElement("div"); leftt.innerText = `${suryaForThisMonth.pureName} क ${idx + 1} गति — ${fmt(dt)}`;
+          const rightt = document.createElement("div"); rightt.style.color = "#ff6b6b"; rightt.innerText = weekdaysFull[dt.getDay()];
+          row.appendChild(leftt); row.appendChild(rightt); dl.appendChild(row);
+        });
+        right.appendChild(dl);
+      } else {
+        right.innerHTML = `<h3>इस माह कोई सूर्य मास प्रारम्भ नहीं है</h3>`;
+      }
+
+      const festList = Object.entries(festivals).filter(([date, _]) => {
+        const [dd, mm, yy] = date.split("-").map(Number);
+        return mm - 1 === m;
+      });
+      if (festList.length) {
+        const h = document.createElement("h3"); h.innerText = "🚩 प्रमुख त्यौहार:"; right.appendChild(h);
+        festList.forEach(([date, name]) => {
+          const p = document.createElement("div"); p.className = "fest-item"; p.innerText = `${date.split("-")[0]} तारीख: ${name.replace('🌺 ', '')}`; right.appendChild(p);
+        });
+      }
+
+      card.appendChild(left); card.appendChild(right); grid.appendChild(card);
+    });
+  }
+
+  buildMenu();
+  renderCalendar([0, 1]);
+</script>
+</body>
+</html>
