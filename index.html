@@ -246,6 +246,77 @@
       font-size: 12px;
       border-left: 3px solid var(--festival-border);
     }
+
+    /* Mobile Responsive Media Query */
+    @media screen and (max-width: 768px) {
+      body {
+        flex-direction: column;
+        height: auto;
+        overflow: auto;
+      }
+
+      .nav-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 2px solid #e2e8f0;
+      }
+
+      .month-menu {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 8px;
+      }
+
+      .month-item {
+        flex: 0 0 auto;
+        margin-right: 8px;
+        margin-bottom: 0;
+      }
+
+      .main-content {
+        padding: 12px;
+        overflow-y: visible;
+      }
+
+      h1 {
+        font-size: 18px;
+        text-align: center;
+      }
+
+      .card {
+        grid-template-columns: 1fr;
+        padding: 10px;
+      }
+
+      .card > div:first-child {
+        overflow-x: auto;
+      }
+
+      table {
+        min-width: 320px;
+      }
+
+      th, td {
+        padding: 2px;
+        height: 65px;
+      }
+
+      .date-num {
+        font-size: 14px;
+      }
+
+      .subtext {
+        font-size: 9px;
+      }
+
+      .sidebar {
+        border-left: none;
+        border-top: 1px solid #e2e8f0;
+        padding-left: 0;
+        padding-top: 15px;
+      }
+    }
   </style>
 </head>
 <body>
